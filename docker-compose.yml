@@ -242,6 +242,8 @@ services:
       - ./etcd/data:/etcd-data
     environment:
       - ETCD_DATA_DIR=/etcd-data
+      # macOS Docker 虚拟盘 fdatasync 慢导致写入超时，本地开发关闭落盘强同步
+      - ETCD_UNSAFE_NO_FSYNC=1
       - ETCD_LISTEN_CLIENT_URLS=http://0.0.0.0:2379
       - ETCD_ADVERTISE_CLIENT_URLS=http://etcd:2379
       - ETCD_ENABLE_V2=true
